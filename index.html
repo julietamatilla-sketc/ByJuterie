@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="byjuterie: bisutería y joyería pensada para usar todos los días. Envíos a todo el país y retiro sin costo en Ballester.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="byjuterie | Bisutería y joyería">
+<meta property="og:description" content="Piezas de bisutería y joyería pensadas para usar todos los días.">
+<meta property="og:image" content="img/hero-mate.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%8E%3C/text%3E%3C/svg%3E">
+<title>byjuterie | Bisutería y joyería</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#FAF7F2;--crema-oscuro:#F1EBE1;--tinta:#2B2622;--texto-suave:#5C524A;--gris:#8A7F72;--linea:#E7DFD3;--foto:#EFE9DF;--whatsapp:#25D366}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--tinta);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{opacity:.75}
+button{font-family:inherit}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;margin:0}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+
+.header{border-bottom:1px solid var(--linea);background:var(--crema)}
+.header-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:16px}
+.logo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:26px}
+.nav{display:flex;flex-wrap:wrap;gap:14px;font-size:13px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-size:15px;font-weight:500;border:1px solid transparent;cursor:pointer;transition:opacity .2s}
+.btn-ink{background:var(--tinta);color:var(--crema)}
+.btn-line{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+.btn-wa{background:var(--whatsapp);color:#fff}
+.btn-chico{padding:10px 18px;font-size:14px}
+
+.hero{padding-top:64px;padding-bottom:72px}
+.hero-inner{display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:760px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris)}
+.hero h1{font-size:40px;line-height:1.08}
+.lead{margin:0;font-size:17px;line-height:1.6;color:var(--texto-suave)}
+.hero-botones{display:flex;flex-wrap:wrap;gap:14px}
+
+.seccion-titulo{font-size:36px;line-height:1.1;margin-bottom:12px}
+.etiqueta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gris);display:block;margin-bottom:8px}
+.texto{margin:0 0 14px;color:var(--texto-suave);max-width:640px}
+.fondo-crema-oscuro{background:var(--crema-oscuro)}
+
+/* Filtros de categoría */
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.filtro{padding:10px 20px;border-radius:999px;border:1px solid var(--tinta);background:transparent;color:var(--tinta);font-size:14px;cursor:pointer}
+.filtro.activo{background:var(--tinta);color:var(--crema)}
+
+/* Productos */
+.productos{display:grid;grid-template-columns:1fr 1fr;gap:24px 12px;margin-top:32px}
+.card{display:flex;flex-direction:column}
+.card-foto{position:relative;aspect-ratio:4/5;background:var(--foto);display:flex;align-items:center;justify-content:center;color:var(--gris);font-size:14px;overflow:hidden}
+.card-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card h3{font-size:15px;line-height:1.35;margin:12px 0 4px;font-weight:500;font-family:Inter,system-ui,sans-serif}
+.card .precio{margin:0 0 12px;color:var(--texto-suave)}
+.qty{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.qty-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--tinta);background:transparent;font-size:18px;line-height:1;cursor:pointer}
+.qty span{min-width:24px;text-align:center;font-size:15px}
+.consultar{font-size:12px;color:var(--texto-suave);text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+.vacio{margin:32px 0 0;color:var(--texto-suave)}
+
+/* Foto grande de inicio */
+.estilo{padding:0}
+.foto-hero{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center}
+@media (min-width:900px){.foto-hero{aspect-ratio:auto;height:80vh;max-height:760px}}
+/* Ajustes generales */
+.numero{color:inherit;text-decoration:underline;text-underline-offset:4px}
+.lista-envios{margin:0;padding-left:20px;color:var(--texto-suave);line-height:1.8;max-width:640px}
+.lista-envios li{margin-bottom:6px}
+.card-foto{color:var(--gris);text-align:center;padding:12px;font-size:13px}
+.wa-flotante{position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.18);z-index:50}
+.wa-flotante svg{width:30px;height:30px;fill:#fff;display:block}
+.wa-flotante:hover{opacity:.9}
+@media (min-width:900px){.wa-flotante{right:28px;bottom:28px;width:60px;height:60px}}
+/* Carrusel de fotos (inicio) */
+.estilo{padding:0}
+.carrusel{position:relative;background:var(--foto)}
+.carrusel-pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carrusel-pista::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.slide img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.car-flecha{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:none;background:rgba(255,255,255,.85);color:var(--tinta);font-size:26px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.car-ant{left:14px}
+.car-sig{right:14px}
+.car-puntos{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:8px}
+.car-punto{width:9px;height:9px;border-radius:50%;border:none;background:rgba(255,255,255,.6);padding:0;cursor:pointer}
+.car-punto.activo{background:#fff}
+@media (min-width:900px){
+  .car-flecha{display:flex}
+  .slide img{aspect-ratio:auto;height:80vh;max-height:760px}
+}
+/* Visor de producto (fotos grandes) */
+.card-foto{cursor:pointer}
+.visor{position:fixed;inset:0;background:rgba(20,16,13,.72);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.visor[hidden]{display:none}
+.visor-caja{position:relative;background:var(--crema);border-radius:16px;width:100%;max-width:960px;max-height:92vh;overflow-y:auto;display:flex;flex-direction:column}
+.visor-cerrar{position:absolute;top:10px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.9);font-size:26px;line-height:1;cursor:pointer;color:var(--tinta)}
+.visor-fotos{position:relative;background:var(--foto)}
+.visor-pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.visor-pista::-webkit-scrollbar{display:none}
+.visor-pista .slide{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.visor-pista img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.visor-flecha{display:flex}
+.visor-info{padding:20px 22px 24px}
+.visor-info h3{font-size:24px;margin:0 0 4px}
+.visor-info .precio{font-size:17px;margin:0 0 12px}
+.visor-desc{white-space:pre-line;color:var(--texto-suave);font-size:15px;line-height:1.6;margin:0 0 16px}
+@media (min-width:700px){
+  .visor-caja{flex-direction:row}
+  .visor-fotos{flex:1.1}
+  .visor-info{flex:1;padding:32px}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="wrap header-inner">
+    <a href="#inicio" class="logo">byjuterie</a>
+    <nav class="nav" aria-label="Menú principal">
+      <a href="#coleccion">Colección</a>
+      <a href="#carrito">Carrito (<span id="contador">0</span>)</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#envios">Envíos y cambios</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section id="inicio" class="hero">
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="eyebrow">BISUTERÍA Y JOYERÍA</span>
+      <h1>Piezas pensadas para acompañarte todos los días</h1>
+      <p class="lead">Bisutería y joyería pensadas para usar todos los días. Elegí la tuya y escribinos si tenés alguna duda.</p>
+      <div class="hero-botones">
+        <a href="#coleccion" class="btn btn-ink">Ver colección</a>
+        <a href="#contacto" class="btn btn-line" data-wa="Hola! Quiero hacer una consulta sobre sus piezas.">Hacer una consulta</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="estilo">
+  <div class="carrusel" id="carrusel" aria-roledescription="carrusel" aria-label="Fotos de byjuterie">
+    <div class="carrusel-pista" id="pista">
+      <figure class="slide"><img src="img/slide-01.webp" alt="Mujer con mate y pulseras en la calle" loading="eager"></figure>
+      <figure class="slide"><img src="img/slide-02.webp" alt="Manos con pulseras y anillos de byjuterie" loading="lazy"></figure>
+      <figure class="slide"><img src="img/slide-05.webp" alt="Mujer con collar plateado frente al espejo" loading="lazy"></figure>
+      <figure class="slide"><img src="img/slide-06.webp" alt="Mujer con pantalón corto negro y cinturón dorado" loading="lazy"></figure>
+      <figure class="slide"><img src="img/slide-07.webp" alt="Oreja con aros dorados y piercing" loading="lazy"></figure>
+    </div>
+    <button class="car-flecha car-ant" data-dir="-1" aria-label="Foto anterior">&#8249;</button>
+    <button class="car-flecha car-sig" data-dir="1" aria-label="Foto siguiente">&#8250;</button>
+    <div class="car-puntos"><button class="car-punto activo" data-ir="0" aria-label="Foto 1"></button><button class="car-punto" data-ir="1" aria-label="Foto 2"></button><button class="car-punto" data-ir="2" aria-label="Foto 3"></button><button class="car-punto" data-ir="3" aria-label="Foto 4"></button><button class="car-punto" data-ir="4" aria-label="Foto 5"></button></div>
+  </div>
+</section>
+
+<section id="coleccion" class="fondo-crema-oscuro">
+  <div class="wrap">
+    <span class="etiqueta">Colección</span>
+    <h2 class="seccion-titulo">Nuestras piezas</h2>
+    <p class="texto">Elegí una categoría, sumá las piezas que te gusten al carrito y comprá por WhatsApp.</p>
+    <div class="filtros" id="filtros"></div>
+    <div class="productos" id="productos"></div>
+  </div>
+</section>
+
+<section id="carrito" class="fondo-crema-oscuro">
+  <div class="wrap">
+    <span class="etiqueta">Carrito</span>
+    <h2 class="seccion-titulo">Tu pedido</h2>
+    <div id="carritoContenido"></div>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="wrap">
+    <span class="etiqueta">Nosotros</span>
+    <h2 class="seccion-titulo">Hecho con ganas</h2>
+    <!-- TODO: completar el párrafo de Nosotros (cómo empezó la marca, quién diseña, materiales). Queda oculto hasta que esté escrito. -->
+    <p class="texto" hidden></p>
+  </div>
+</section>
+
+<section id="envios" class="fondo-crema-oscuro">
+  <div class="wrap">
+    <span class="etiqueta">Información</span>
+    <h2 class="seccion-titulo">Envíos y cambios</h2>
+    <ul class="lista-envios">
+      <li>Envíos a todo el país.</li>
+      <li>Retiro sin costo en Ballester.</li>
+      <!-- TODO: completar la política de cambios (plazo y condiciones) -->
+      <li hidden>Política de cambios: pendiente de confirmar.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="contacto" class="contacto">
+  <div class="wrap dos-columnas">
+    <div>
+      <span class="etiqueta">Contacto</span>
+      <h2 class="seccion-titulo">¿Te gustó alguna pieza?</h2>
+      <p class="texto">Escribinos y te respondemos con disponibilidad, medidas y opciones.</p>
+      <div class="contacto-botones">
+        <a class="btn btn-wa" href="#" data-wa="Hola! Quiero hacer una consulta sobre sus piezas.">Escribir por WhatsApp</a>
+      </div>
+    </div>
+    <div>
+      <p class="dato">WhatsApp: <a class="numero" href="#" data-wa="Hola! Quiero hacer una consulta sobre sus piezas.">11 6904 6980</a></p>
+      <p class="dato">Teléfono: <a class="numero" href="tel:+5491169046980">Llamar al 11 6904 6980</a></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© <span id="anio"></span> byjuterie</span>
+    <span>WhatsApp: <a href="#" data-wa="Hola! Quiero hacer una consulta sobre sus piezas.">11 6904 6980</a></span>
+  </div>
+</footer>
+
+<div class="visor" id="visor" hidden>
+  <div class="visor-caja" role="dialog" aria-modal="true" aria-labelledby="visor-nombre">
+    <button class="visor-cerrar" id="visor-cerrar" aria-label="Cerrar">&times;</button>
+    <div class="visor-fotos">
+      <div class="visor-pista" id="visor-pista"></div>
+      <button class="car-flecha car-ant visor-flecha" id="visor-ant" aria-label="Foto anterior">&#8249;</button>
+      <button class="car-flecha car-sig visor-flecha" id="visor-sig" aria-label="Foto siguiente">&#8250;</button>
+      <div class="car-puntos" id="visor-puntos"></div>
+    </div>
+    <div class="visor-info">
+      <h3 id="visor-nombre"></h3>
+      <p class="precio" id="visor-precio"></p>
+      <p class="visor-desc" id="visor-desc"></p>
+      <div class="qty">
+        <button class="qty-btn" id="visor-restar" aria-label="Quitar una unidad">&minus;</button>
+        <span id="visor-cant">0</span>
+        <button class="qty-btn" id="visor-sumar" aria-label="Agregar una unidad">+</button>
+      </div>
+      <a class="consultar" id="visor-consultar" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </div>
+  </div>
+</div>
+<a class="wa-flotante" href="#" data-wa="Hola! Quiero hacer una consulta sobre sus piezas." aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.33 4.97L2 22l5.27-1.38a9.87 9.87 0 0 0 4.77 1.22h.01c5.46 0 9.91-4.45 9.91-9.91C21.96 6.45 17.5 2 12.04 2zm0 18.13h-.01a8.2 8.2 0 0 1-4.18-1.14l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.53 3.69-8.22 8.23-8.22a8.19 8.19 0 0 1 8.21 8.21c0 4.53-3.69 8.23-8.2 8.23zm4.51-6.16c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.17.25-.63.8-.77.96-.14.17-.28.19-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.28.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.3z"/></svg>
+</a>
+
+<script>
+// ===== WhatsApp =====
+const WA_NUMERO = '5491169046980';
+const WA_BASE = 'https://wa.me/' + WA_NUMERO;
+const MENSAJE_GENERAL = 'Hola! Quiero hacer una consulta sobre sus piezas.';
+function enlaceWhatsApp(mensaje) { return WA_BASE + '?text=' + encodeURIComponent(mensaje); }
+
+// ===== Productos (categoría: anillos, aros, pulseras, collares) =====
+const PRODUCTOS = [{"id": "ANI-01", "nombre": "Anillo Formas Cristal Briana", "precio": 12000, "cat": "anillos", "img": "img/ANI-01-1.webp", "desc": "Acero Blanco y Cristal", "imgs": ["img/ANI-01-1.webp", "img/ANI-01-2.webp"]}, {"id": "ANI-02", "nombre": "Anillo Cúbic Umay", "precio": 10000, "cat": "anillos", "img": "img/ANI-02-1.webp", "desc": "Acero Blanco y Cristal", "imgs": ["img/ANI-02-1.webp", "img/ANI-02-2.webp"]}, {"id": "ANI-03", "nombre": "Anillo Solitario Cúbic Negro", "precio": 12000, "cat": "anillos", "img": "img/ANI-03-1.webp", "desc": "Acero Dorado, Micropiave y Cristal", "imgs": ["img/ANI-03-1.webp", "img/ANI-03-2.webp"]}, {"id": "PUL-02", "nombre": "Pulsera Bolitas Ginebra", "precio": 6000, "cat": "pulseras", "img": "img/PUL-02-1.webp", "desc": "Acero Blanco.\nLargo: 19cm\nCierre: Mosquetón", "imgs": ["img/PUL-02-1.webp", "img/PUL-02-2.webp"]}, {"id": "sin-id-1", "nombre": "Pulsera Víbora Plana 3mm", "precio": 7500, "cat": "pulseras", "img": "", "desc": "Largo: 18cm\nAncho: 0.3mm\nAcero Dorado", "imgs": []}, {"id": "PUL-03", "nombre": "Pulsera Cristal Rosa Belma", "precio": 9000, "cat": "pulseras", "img": "img/PUL-03-1.webp", "desc": "Acero Blanco.\nLargo: 19cm\nAncho: 0.3mm\nCierre: Mosquetón", "imgs": ["img/PUL-03-1.webp", "img/PUL-03-2.webp"]}, {"id": "PUL-04", "nombre": "Pulsera Bolitas Ginebra Dorada", "precio": 6000, "cat": "pulseras", "img": "img/PUL-04-1.webp", "desc": "Acero Dorado.\nLargo: 19cm", "imgs": ["img/PUL-04-1.webp", "img/PUL-04-2.webp"]}, {"id": "PUL-05", "nombre": "Pulsera Singapur Eliana", "precio": 7000, "cat": "pulseras", "img": "img/PUL-05-1.webp", "desc": "Acero Blanco\nLargo: 19.5cm\nAncho: 0.2mm\nCierre: Mosquetón", "imgs": ["img/PUL-05-1.webp", "img/PUL-05-2.webp"]}, {"id": "ARO-02", "nombre": "Argollas Cuadradas Micropave Acero Blanco", "precio": 11000, "cat": "aros", "img": "img/ARO-02-1.webp", "desc": "Acero blanco.\nDiámetro argolla: 1cm.\nLargo: 1.5cm.\nAncho: 0.2mm.\nCierre clic.", "imgs": ["img/ARO-02-1.webp", "img/ARO-02-2.webp", "img/ARO-02-3.webp"]}, {"id": "ARO-03", "nombre": "Argollas Gota Cúbic Samary", "precio": 15000, "cat": "aros", "img": "img/ARO-03-1.webp", "desc": "Acero Dorado.\nDiámetro argolla: 1.1cm\nLargo: 1cm\nAncho: 0.5mm\nCierre clic.", "imgs": ["img/ARO-03-1.webp", "img/ARO-03-2.webp", "img/ARO-03-3.webp"]}, {"id": "COL-01", "nombre": "Collar Corazón Tornasol SW 45+5cm", "precio": 10000, "cat": "collares", "img": "img/COL-01-1.webp", "desc": "Acero Blanco.\nLargo cadena: 45cm con extensible a 50cm\nAncho: 0.8mm\nLargo: 0.8mm", "imgs": ["img/COL-01-1.webp", "img/COL-01-2.webp", "img/COL-01-3.webp"]}, {"id": "ARO-04", "nombre": "Argollas Lisas Leticia 1.6cm x 0.1mm", "precio": 10000, "cat": "aros", "img": "img/ARO-04-1.webp", "desc": "Acero Dorado.\nDiámetro argolla: 1.6cm\nLargo: 1.5cm\nAncho: 1mm\nCierre clic.", "imgs": ["img/ARO-04-1.webp", "img/ARO-04-2.webp", "img/ARO-04-3.webp"]}, {"id": "ANI-04", "nombre": "Anillo Van Cl Negro Micropave", "precio": 10500, "cat": "anillos", "img": "img/ANI-04-1.webp", "desc": "Acero Blanco", "imgs": ["img/ANI-04-1.webp", "img/ANI-04-2.webp"]}, {"id": "ARO-05", "nombre": "Argollas Doble Lisas", "precio": 10500, "cat": "aros", "img": "img/ARO-05-1.webp", "desc": "Acero Dorado.\nDiámetro argolla: 1.4cm\nLargo: 1.3cm\nAncho: 1cm\nCierre clic.", "imgs": ["img/ARO-05-1.webp", "img/ARO-05-2.webp"]}, {"id": "ARO-06", "nombre": "Argollas Bombe Kiara 1.5cm Acero Blanco", "precio": 10500, "cat": "aros", "img": "img/ARO-06-1.webp", "desc": "Acero Blanco.\nDiámetro argolla: 1.5cm\nLargo: 1.4cm\nAncho: 0.5mm\nCierre clic.", "imgs": ["img/ARO-06-1.webp", "img/ARO-06-2.webp"]}, {"id": "sin-id-2", "nombre": "Argollas Bombe Kiara 1.3cm Acero Blanco", "precio": 9000, "cat": "aros", "img": "", "desc": "Acero Blanco.\nDiámetro argolla: 1.3cm", "imgs": []}, {"id": "ARO-07", "nombre": "Argollas Cubanas Inti 1.3cm x 0.3mm", "precio": 10000, "cat": "aros", "img": "img/ARO-07-1.webp", "desc": "Acero Blanco.\nDiámetro argolla: 1.3cm\nLargo: 1.2cm\nAncho: 0.3mm\nCierre clic.", "imgs": ["img/ARO-07-1.webp", "img/ARO-07-2.webp"]}, {"id": "ARO-08", "nombre": "Aro Cuff Almendra", "precio": 5000, "cat": "aros", "img": "img/ARO-08-1.webp", "desc": "Acero Blanco.\nAncho: 0.5mm\nCierre ajustable.\n(se vende por unidad)", "imgs": ["img/ARO-08-1.webp", "img/ARO-08-2.webp"]}, {"id": "ARO-09", "nombre": "Argollas Bombe Kiara 1.5cm", "precio": 10000, "cat": "aros", "img": "img/ARO-09-1.webp", "desc": "Acero Dorado.\nDiámetro argolla: 1.5cm\nLargo: 1.4cm\nAncho: 0.5mm\nCierre clic.", "imgs": ["img/ARO-09-1.webp", "img/ARO-09-2.webp", "img/ARO-09-3.webp"]}, {"id": "ARO-10", "nombre": "Argollas Cuadradas Micropave", "precio": 12000, "cat": "aros", "img": "img/ARO-10-1.webp", "desc": "Acero Dorado.\nDiámetro argolla: 1cm.\nLargo: 1.5cm.\nAncho: 0.2mm.\nCierre clic.", "imgs": ["img/ARO-10-1.webp", "img/ARO-10-2.webp", "img/ARO-10-3.webp"]}, {"id": "ANI-05", "nombre": "Anillo Triple Almendra", "precio": 8500, "cat": "anillos", "img": "img/ANI-05-1.webp", "desc": "Acero Dorado.", "imgs": ["img/ANI-05-1.webp", "img/ANI-05-2.webp"]}, {"id": "ANI-06", "nombre": "Anillo Círculo Cúbic Acalia", "precio": 12000, "cat": "anillos", "img": "img/ANI-06-1.webp", "desc": "Acero Dorado.", "imgs": ["img/ANI-06-1.webp", "img/ANI-06-2.webp"]}, {"id": "ANI-07", "nombre": "Anillo Formas Cristal Maurina", "precio": 10000, "cat": "anillos", "img": "img/ANI-07-1.webp", "desc": "Acero Blanco.", "imgs": ["img/ANI-07-1.webp", "img/ANI-07-2.webp"]}, {"id": "ANI-08", "nombre": "Anillo Torzado Liso", "precio": 14000, "cat": "anillos", "img": "img/ANI-08-1.webp", "desc": "Acero Blanco.", "imgs": ["img/ANI-08-1.webp", "img/ANI-08-2.webp"]}];
+
+const CATEGORIAS = [
+  { id: 'todas', nombre: 'Todas' },
+  { id: 'anillos', nombre: 'Anillos' },
+  { id: 'aros', nombre: 'Aros' },
+  { id: 'pulseras', nombre: 'Pulseras' },
+  { id: 'collares', nombre: 'Collares' },
+];
+
+let categoriaActiva = 'todas';
+let carrito = cargarCarrito();
+
+function cargarCarrito() {
+  try { return JSON.parse(localStorage.getItem('carrito-byjuterie')) || {}; } catch (e) { return {}; }
+}
+function guardarCarrito() {
+  try { localStorage.setItem('carrito-byjuterie', JSON.stringify(carrito)); } catch (e) {}
+}
+
+const pesos = (n) => '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+const escapar = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function renderFiltros() {
+  document.getElementById('filtros').innerHTML = CATEGORIAS.map((c) =>
+    `<button class="filtro${c.id === categoriaActiva ? ' activo' : ''}" data-accion="filtrar" data-cat="${c.id}">${c.nombre}</button>`
+  ).join('');
+}
+
+function renderProductos() {
+  const lista = PRODUCTOS.filter((p) => categoriaActiva === 'todas' || p.cat === categoriaActiva);
+  document.getElementById('productos').innerHTML = lista.map((p) => {
+    const foto = p.img
+      ? `<img src="${p.img}" alt="${escapar(p.nombre)}">`
+      : escapar(p.nombre);
+    const cantidad = carrito[p.id] || 0;
+    return `<article class="card">
+      <div class="card-foto" data-ver="${p.id}">${foto}</div>
+      <h3>${escapar(p.nombre)}</h3>
+      <p class="precio">${p.precio > 0 ? pesos(p.precio) : 'Precio a confirmar'}</p>
+      <div class="qty">
+        <button class="qty-btn" data-accion="restar" data-id="${p.id}" aria-label="Quitar una unidad">−</button>
+        <span>${cantidad}</span>
+        <button class="qty-btn" data-accion="sumar" data-id="${p.id}" aria-label="Agregar una unidad">+</button>
+      </div>
+      <a class="consultar" href="${enlaceWhatsApp('Hola! Quiero consultar por: ' + p.nombre)}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </article>`;
+  }).join('') || '<p class="vacio">No hay piezas en esta categoría todavía.</p>';
+}
+
+function renderCarrito() {
+  const lineas = PRODUCTOS.filter((p) => carrito[p.id] > 0);
+  const contenido = document.getElementById('carritoContenido');
+  document.getElementById('contador').textContent = lineas.reduce((a, p) => a + carrito[p.id], 0);
+
+  if (!lineas.length) {
+    contenido.innerHTML = '<p class="texto">Todavía no agregaste piezas. Elegí alguna de la colección y tocá el +.</p>';
+    return;
+  }
+  const todasConPrecio = lineas.every((p) => p.precio > 0);
+  const total = lineas.reduce((a, p) => a + p.precio * carrito[p.id], 0);
+  const totalTexto = todasConPrecio ? pesos(total) : 'A confirmar';
+  const mensaje = [
+    'Hola, ¿qué tal? Estoy interesada en comprar:',
+    ...lineas.map((p) => '- ' + carrito[p.id] + ' x ' + p.nombre + (p.precio > 0 ? ' (' + pesos(p.precio * carrito[p.id]) + ')' : '')),
+    'Total: ' + totalTexto,
+  ].join('\n');
+
+  contenido.innerHTML = `<div class="carrito-caja">
+    ${lineas.map((p) => `<div class="linea">
+      <span>${carrito[p.id]} × ${escapar(p.nombre)}</span>
+      <span>${p.precio > 0 ? pesos(p.precio * carrito[p.id]) : 'A confirmar'} <button class="quitar" data-accion="quitar" data-id="${p.id}">quitar</button></span>
+    </div>`).join('')}
+    <div class="total"><span>Total</span><span>${totalTexto}</span></div>
+    <div class="row">
+      <a class="btn btn-wa" href="${enlaceWhatsApp(mensaje)}" target="_blank" rel="noopener">Comprar por WhatsApp</a>
+      <button class="btn btn-line btn-chico" data-accion="vaciar">Vaciar carrito</button>
+    </div>
+    <p class="nota">Se abre WhatsApp con tu pedido listo para enviar. El pago y el envío se coordinan por ahí.</p>
+  </div>`;
+}
+
+function renderTodo() {
+  renderFiltros();
+  renderProductos();
+  renderCarrito();
+  guardarCarrito();
+  actualizarVisor();
+}
+
+// Clicks: filtros, + / −, quitar, vaciar
+document.addEventListener('click', function (e) {
+  const el = e.target.closest('[data-accion]');
+  if (!el) return;
+  const accion = el.dataset.accion;
+  if (accion === 'filtrar') categoriaActiva = el.dataset.cat;
+  if (accion === 'sumar') carrito[el.dataset.id] = (carrito[el.dataset.id] || 0) + 1;
+  if (accion === 'restar') {
+    const q = (carrito[el.dataset.id] || 0) - 1;
+    if (q > 0) carrito[el.dataset.id] = q; else delete carrito[el.dataset.id];
+  }
+  if (accion === 'quitar') delete carrito[el.dataset.id];
+  if (accion === 'vaciar') carrito = {};
+  renderTodo();
+});
+
+// Enlaces con data-wa (hero, contacto, footer, botón flotante)
+document.querySelectorAll('[data-wa]').forEach(function (el) {
+  el.href = enlaceWhatsApp(el.dataset.wa || MENSAJE_GENERAL);
+  el.target = '_blank';
+  el.rel = 'noopener';
+});
+
+// Visor de producto: fotos grandes, varias por pieza, con descripción
+const visor = document.getElementById('visor');
+const visorPista = document.getElementById('visor-pista');
+let visorId = null;
+
+function abrirVisor(id) {
+  const p = PRODUCTOS.find((x) => x.id === id);
+  if (!p) return;
+  visorId = id;
+  const fotos = p.imgs && p.imgs.length ? p.imgs : [];
+  visorPista.innerHTML = fotos.length
+    ? fotos.map((f) => `<figure class="slide"><img src="${f}" alt="${escapar(p.nombre)}"></figure>`).join('')
+    : '<figure class="slide"><div style="aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;color:#8A7F72">Foto próximamente</div></figure>';
+  document.getElementById('visor-puntos').innerHTML = fotos.map((_, i) => `<button class="car-punto${i === 0 ? ' activo' : ''}" data-ir="${i}" aria-label="Foto ${i + 1}"></button>`).join('');
+  document.getElementById('visor-nombre').textContent = p.nombre;
+  document.getElementById('visor-precio').textContent = p.precio > 0 ? pesos(p.precio) : 'Precio a confirmar';
+  document.getElementById('visor-desc').textContent = p.desc || '';
+  document.getElementById('visor-consultar').href = enlaceWhatsApp('Hola! Quiero consultar por: ' + p.nombre);
+  visorPista.scrollLeft = 0;
+  actualizarVisor();
+  visor.hidden = false;
+}
+
+function cerrarVisor() { visor.hidden = true; visorId = null; }
+
+function actualizarVisor() {
+  if (!visorId) return;
+  document.getElementById('visor-cant').textContent = carrito[visorId] || 0;
+}
+
+function visorIndice() {
+  const n = visorPista.querySelectorAll('.slide').length || 1;
+  return Math.round(visorPista.scrollLeft / visorPista.clientWidth) % n;
+}
+function visorIr(i) {
+  const n = visorPista.querySelectorAll('.slide').length || 1;
+  visorPista.scrollTo({ left: ((i % n) + n) % n * visorPista.clientWidth, behavior: 'smooth' });
+}
+visorPista.addEventListener('scroll', () => {
+  const i = visorIndice();
+  document.querySelectorAll('#visor-puntos .car-punto').forEach((p, k) => p.classList.toggle('activo', k === i));
+}, { passive: true });
+
+document.getElementById('visor-cerrar').addEventListener('click', cerrarVisor);
+visor.addEventListener('click', (e) => { if (e.target === visor) cerrarVisor(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !visor.hidden) cerrarVisor(); });
+document.getElementById('visor-ant').addEventListener('click', () => visorIr(visorIndice() - 1));
+document.getElementById('visor-sig').addEventListener('click', () => visorIr(visorIndice() + 1));
+document.getElementById('visor-puntos').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-ir]');
+  if (b) visorIr(Number(b.dataset.ir));
+});
+document.getElementById('visor-sumar').addEventListener('click', () => { if (visorId) { carrito[visorId] = (carrito[visorId] || 0) + 1; renderTodo(); } });
+document.getElementById('visor-restar').addEventListener('click', () => {
+  if (!visorId) return;
+  const q = (carrito[visorId] || 0) - 1;
+  if (q > 0) carrito[visorId] = q; else delete carrito[visorId];
+  renderTodo();
+});
+document.addEventListener('click', (e) => {
+  const foto = e.target.closest('[data-ver]');
+  if (foto) abrirVisor(foto.dataset.ver);
+});
+
+// Carrusel de fotos: pasa solo cada 4,5 segundos y se puede deslizar o usar las flechas
+(function () {
+  const pista = document.getElementById('pista');
+  const puntos = document.querySelectorAll('.car-punto');
+  const total = puntos.length;
+  let pausa = false, timer = null;
+
+  function indice() { return Math.round(pista.scrollLeft / pista.clientWidth) % total; }
+  function ir(i) { pista.scrollTo({ left: ((i % total) + total) % total * pista.clientWidth, behavior: 'smooth' }); }
+  function marcar() { const i = indice(); puntos.forEach((p, k) => p.classList.toggle('activo', k === i)); }
+  function arrancar() { clearInterval(timer); timer = setInterval(() => { if (!pausa) ir(indice() + 1); }, 4500); }
+
+  document.querySelectorAll('.car-flecha').forEach((b) => b.addEventListener('click', () => { ir(indice() + Number(b.dataset.dir)); arrancar(); }));
+  puntos.forEach((p) => p.addEventListener('click', () => { ir(Number(p.dataset.ir)); arrancar(); }));
+  pista.addEventListener('scroll', marcar, { passive: true });
+  ['pointerdown', 'mouseenter', 'touchstart'].forEach((ev) => pista.addEventListener(ev, () => { pausa = true; }, { passive: true }));
+  ['pointerup', 'mouseleave', 'touchend'].forEach((ev) => pista.addEventListener(ev, () => { setTimeout(() => { pausa = false; }, 1500); }, { passive: true }));
+  arrancar();
+})();
+
+document.getElementById('anio').textContent = new Date().getFullYear();
+
+renderTodo();
+</script>
+</body>
+</html>
